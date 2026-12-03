@@ -1,0 +1,36 @@
+{
+	"require": {
+		"mediawiki/semantic-media-wiki": "~7",
+		"mediawiki/semantic-result-formats": "*",
+		"mediawiki/maps": "*",
+		"mediawiki/page-forms": "*",
+		"mediawiki/mermaid": "*",
+		"professional-wiki/modern-timeline": "*",
+		"mediawiki/semantic-extra-special-properties": "*",
+		"symfony/process": "*",
+		"mediawiki/validator": "*"
+	},
+	"extra": {
+		"merge-plugin": {
+			"include": [
+				"extensions/SyntaxHighlight_GeSHi/composer.json",
+				"extensions/ConfirmEdit/composer.json",
+				"extensions/SpamBlacklist/composer.json",
+				"extensions/Nuke/composer.json",
+				"extensions/SmiteSpam/composer.json",
+				"extensions/AntiSpoof/composer.json",
+				"extensions/UserMerge/composer.json",
+				"extensions/TemplateStyles/composer.json",
+				"extensions/Scribunto/composer.json",
+				"extensions/WikiEditor/composer.json",
+				"extensions/VisualEditor/composer.json",
+				"extensions/CodeEditor/composer.json",
+				"extensions/CheckUser/composer.json",
+				"extensions/IPInfo/composer.json",
+				"extensions/EmailAuthorization/composer.json",
+				"extensions/PluggableAuth/composer.json",
+				"extensions/OATHAuth/composer.json"
+			]
+		}
+	}
+}
