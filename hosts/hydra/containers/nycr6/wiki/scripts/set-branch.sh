@@ -12,9 +12,13 @@ fi
 new="$1"
 shift
 
-root="$(git rev-parse --show-toplevel 2>/dev/null || true)"
-if [[ -z "$root" || ! -f "$root/flake.nix" ]]; then
-  echo "Run this from inside the nycr-wiki repository." >&2
+# The flake directory, not the git toplevel (see update.sh).
+root="$(pwd -P)"
+while [[ "$root" != / && ! (-f "$root/flake.nix" && -f "$root/composer/composer.local.json") ]]; do
+  root="$(dirname "$root")"
+done
+if [[ "$root" == / ]]; then
+  echo "Run this from inside the nycr-wiki flake directory." >&2
   exit 1
 fi
 cd "$root"
@@ -35,7 +39,7 @@ while read -r url; do
     echo "  $repo has no branch $new" >&2
     missing=1
   fi
-done < <(grep -oE "git\+https://gerrit\.wikimedia\.org/[^\"]*ref=$old[^\"]*" flake.nix)
+done < <(grep -oE "git\+https://gerrit\.wikimedia\.org/[^\"]*ref=${old}[^\"]*" flake.nix)
 if [[ "$missing" == 1 && "${FORCE:-0}" != 1 ]]; then
   echo "Some inputs lack $new. Pin or drop them first, or re-run with FORCE=1." >&2
   exit 1

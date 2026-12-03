@@ -16,6 +16,9 @@
   extraSkins,
   releaseBranch,
   revisions ? { },
+  # composer.json files whose content differs from what composer.lock was
+  # resolved against (composer-inputs.nix). Non-empty fails the build.
+  staleComposerFiles ? [ ],
 
   # --- deployment paths (outside the store) --------------------------------
   # The site configuration. Contains secrets; never put it in the store.
@@ -99,6 +102,12 @@ stdenvNoCC.mkDerivation {
 
   buildPhase = ''
     runHook preBuild
+    ${lib.optionalString (staleComposerFiles != [ ]) ''
+      echo "composer.lock is out of date: these composer.json files changed since it was generated:" >&2
+      printf '  %s\n' ${lib.escapeShellArgs staleComposerFiles} >&2
+      echo "Run 'nix run .#update' in the nycr-wiki flake (see its README)." >&2
+      exit 1
+    ''}
     export HOME=$TMPDIR/home COMPOSER_HOME=$TMPDIR/composer-home
     export COMPOSER_NO_INTERACTION=1 COMPOSER_DISABLE_NETWORK=1
 

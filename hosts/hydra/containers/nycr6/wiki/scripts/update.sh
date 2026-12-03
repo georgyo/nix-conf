@@ -24,9 +24,15 @@ for arg in "$@"; do
   esac
 done
 
-root="$(git rev-parse --show-toplevel 2>/dev/null || true)"
-if [[ -z "$root" || ! -f "$root/flake.nix" || ! -f "$root/composer/composer.local.json" ]]; then
-  echo "Run this from inside the nycr-wiki repository." >&2
+# The flake directory: the nearest ancestor of $PWD with flake.nix and
+# composer/. Not the git toplevel, since this flake may live in a
+# subdirectory of another repository (nix-conf).
+root="$(pwd -P)"
+while [[ "$root" != / && ! (-f "$root/flake.nix" && -f "$root/composer/composer.local.json") ]]; do
+  root="$(dirname "$root")"
+done
+if [[ "$root" == / ]]; then
+  echo "Run this from inside the nycr-wiki flake directory." >&2
   exit 1
 fi
 cd "$root"
@@ -96,11 +102,38 @@ fi
 echo "$new" > composer/vendor-hash.txt
 echo "vendor hash: $old -> $new"
 
+if [[ "$composer_update" == 1 ]]; then
+  # Record the composer.json contents composer.lock was resolved against.
+  # The tree refuses to build when the sources no longer match this.
+  log "Recording composer.json fingerprints"
+  cat "$("${nixf[@]}" build --no-link --print-out-paths .#composerFingerprint)" > composer/sources.sha256
+fi
+
 log "Building the MediaWiki tree"
 "${nixf[@]}" build --print-out-paths .#mediawiki
 
+# If this flake is an input of a flake further up the same repository
+# (nix-conf), that flake's flake.lock pins our inputs too. Re-lock it so it
+# picks up the revisions just written to our flake.lock.
+parent_lock=""
+top="$(git rev-parse --show-toplevel 2>/dev/null || true)"
+dir="$root"
+while [[ -n "$top" && "$dir" != "$top" && "$dir" != / ]]; do
+  dir="$(dirname "$dir")"
+  [[ -f "$dir/flake.lock" ]] || continue
+  rel="./${root#"$dir"/}"
+  name="$(jq -r --arg p "$rel" '.nodes as $n | .nodes.root.inputs | to_entries[]
+    | select((.value | type) == "string" and $n[.value].original.path == $p) | .key' "$dir/flake.lock" | head -1)"
+  if [[ -n "$name" ]]; then
+    log "Re-locking input '$name' of $dir"
+    (cd "$dir" && "${nixf[@]}" flake update "$name")
+    parent_lock="$dir/flake.lock"
+    break
+  fi
+done
+
 log "Summary"
-git --no-pager diff --stat -- flake.lock composer/ || true
+git --no-pager diff --stat -- flake.lock composer/ ${parent_lock:+"$parent_lock"} || true
 grep -o "'MW_VERSION', '[^']*'" "$("${nixf[@]}" build --no-link --print-out-paths .#mediawiki)/includes/Defines.php" || true
 
 if [[ "${audit_failed:-0}" == 1 ]]; then

@@ -101,7 +101,8 @@
 
       # The release branch, as recorded for the core input in flake.lock.
       lock = builtins.fromJSON (builtins.readFile ./flake.lock);
-      lockedRef = name: lock.nodes.${name}.original.ref or null;
+      lockNode = name: lock.nodes.${lock.nodes.root.inputs.${name}};
+      lockedRef = name: (lockNode name).original.ref or null;
       releaseBranch = lockedRef "mediawiki";
       # Inputs that deliberately do not follow the release branch.
       offBranchInputs = [ ];
@@ -114,6 +115,18 @@
       extraExtensions = pickPrefixed "ext-";
       extraSkins = pickPrefixed "skin-";
 
+      composerInputs = import ./nix/composer-inputs.nix {
+        inherit lib extraExtensions extraSkins;
+        core = inputs.mediawiki;
+      };
+
+      # MediaWiki sources whose revision differs from this directory's
+      # flake.lock. Always empty when this flake is the root. When it is an
+      # input of another flake (nix-conf), that flake's lock file decides the
+      # revisions, and they can lag behind or move past ours.
+      sourceInputs = lib.filter (n: n != "nixpkgs") (lib.attrNames lock.nodes.root.inputs);
+      outOfSync = lib.filter (n: (inputs.${n}.rev or null) != ((lockNode n).locked.rev or null)) sourceInputs;
+
       mkPackages =
         pkgs:
         let
@@ -122,10 +135,10 @@
             inherit php composerSource;
             hash = lib.fileContents ./composer/vendor-hash.txt;
           };
-          composerSource = pkgs.callPackage ./nix/composer-source.nix {
-            core = inputs.mediawiki;
-            inherit extraExtensions extraSkins;
-          };
+          composerSource = pkgs.callPackage ./nix/composer-source.nix { inherit composerInputs; };
+          # What composer/sources.sha256 should contain; `nix run .#update`
+          # writes it after regenerating composer.lock.
+          composerFingerprint = pkgs.writeText "nycr-wiki-composer-sources.sha256" composerInputs.fingerprint;
           mediawiki = pkgs.callPackage ./nix/mediawiki.nix {
             inherit
               php
@@ -136,10 +149,17 @@
             core = inputs.mediawiki;
             inherit releaseBranch;
             revisions = lib.mapAttrs (_: v: v.rev or "dirty") (removeAttrs inputs [ "self" ]);
+            staleComposerFiles = composerInputs.stale;
           };
         in
         {
-          inherit php composerDeps composerSource mediawiki;
+          inherit
+            php
+            composerDeps
+            composerSource
+            composerFingerprint
+            mediawiki
+            ;
           default = mediawiki;
         };
     in
@@ -170,6 +190,7 @@
                   pkgs.gnugrep
                   pkgs.coreutils
                   pkgs.findutils
+                  pkgs.jq
                 ];
                 text = builtins.readFile script;
                 # Literal PHP ($wg...) in single quotes is intentional.
@@ -200,6 +221,29 @@
             assert lib.assertMsg (mismatched == [ ])
               "inputs not on release branch ${releaseBranch}: ${toString mismatched}";
             pkgs.runCommand "release-branch-consistent" { } "touch $out";
+          # composer.lock was resolved against the composer.json files in the
+          # sources being built. The tree also refuses to build otherwise;
+          # this check says why without building it.
+          composer-lock-fresh = pkgs.runCommand "composer-lock-fresh" { } ''
+            ${lib.optionalString (composerInputs.stale != [ ]) ''
+              echo "composer.lock is out of date: these composer.json files changed since it was generated:" >&2
+              printf '  %s\n' ${lib.escapeShellArgs composerInputs.stale} >&2
+              echo "Run 'nix run .#update' in the nycr-wiki flake (see its README)." >&2
+              exit 1
+            ''}
+            touch $out
+          '';
+          # The revisions being built are the ones in this directory's
+          # flake.lock (the ones composer.lock and the smoke test saw).
+          flake-lock-in-sync = pkgs.runCommand "flake-lock-in-sync" { } ''
+            ${lib.optionalString (outOfSync != [ ]) ''
+              echo "These inputs are locked to other revisions than in nycr-wiki's flake.lock:" >&2
+              printf '  %s\n' ${lib.escapeShellArgs outOfSync} >&2
+              echo "In the parent flake, run: nix flake update nycr-wiki" >&2
+              exit 1
+            ''}
+            touch $out
+          '';
           # Offline: PHP lints a sample of entry points and checks that the
           # Composer autoloader and the expected extensions are present.
           tree = pkgs.runCommand "nycr-wiki-tree-check" { nativeBuildInputs = [ p.php ]; } ''
