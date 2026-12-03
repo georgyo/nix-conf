@@ -49,6 +49,13 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # MediaWiki tree for wiki.nycresistor.com (nycr6). A subflake in this repo,
+    # with its own flake.lock and composer.lock; see its README before updating.
+    nycr-wiki = {
+      url = "./hosts/hydra/containers/nycr6/wiki";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     cloudflare_ips_v4 = {
       url = "https://www.cloudflare.com/ips-v4";
       flake = false;
