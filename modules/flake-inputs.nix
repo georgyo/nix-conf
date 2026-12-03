@@ -24,6 +24,11 @@ let
   # `follows = ""` edge; never worth caching, and changes on every commit.
   root = key inputs.self;
 
+  # Relative-path inputs (subflakes such as nycr-wiki) are directories inside
+  # the root's source. Like the root, they get no entry of their own, but
+  # their inputs are still collected.
+  inRoot = i: lib.hasPrefix "${root}/" (key i);
+
   collect =
     seen: prefix: attrs:
     let
@@ -37,7 +42,7 @@ let
             name = "${prefix}${name}";
             path = i.outPath;
           }
-        ) fresh;
+        ) (lib.filterAttrs (_: i: !inRoot i) fresh);
     in
     lib.foldl' (
       acc: name:
