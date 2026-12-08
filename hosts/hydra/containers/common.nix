@@ -1,4 +1,3 @@
-with builtins;
 let
   ipam = {
     shammas = [
@@ -8,10 +7,6 @@ let
     nycr6 = [
       "23.239.10.184/32"
       "2600:3c03:e002:2511::/64"
-    ];
-    nextcloud = [
-      "192.168.55.12/32"
-      "2600:3c03:e002:2512::/64"
     ];
     tanya = [
       "23.239.10.144/32"
@@ -29,17 +24,9 @@ let
       "66.228.36.99/32"
       "2600:3c03:e002:250a::/64"
     ];
-    surrealdb = [
-      "192.168.55.17/32"
-      "2600:3c03:e002:250b::/64"
-    ];
     pocketid = [
       "192.168.55.18/32"
       "2600:3c03:e002:250c::/64"
-    ];
-    authelia = [
-      "192.168.55.19/32"
-      "2600:3c03:e002:250d::/64"
     ];
     niks3 = [
       "192.168.55.20/32"
@@ -67,7 +54,6 @@ host:
     "net.ipv4.tcp_rmem" = "8192 262144 536870912";
     "net.ipv4.tcp_wmem" = "4096 16384 536870912";
     "net.ipv4.tcp_adv_win_scale" = "-2";
-    "net.ipv4.tcp_collapse_max_bytes" = "6291456";
     "net.ipv4.tcp_notsent_lowat" = "131072";
     "net.ipv6.conf.all.forwarding" = 1;
     "net.core.default_qdisc" = "fq";

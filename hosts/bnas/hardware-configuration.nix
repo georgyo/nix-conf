@@ -130,10 +130,6 @@ in
     device = "tank/nixos-containers/pictures";
     fsType = "zfs";
   };
-  fileSystems."/var/lib/nixos-containers/steamvm" = {
-    device = "tank/nixos-containers/steamvm";
-    fsType = "zfs";
-  };
   fileSystems."/mnt/data/.state/nixarr" = {
     device = "tank/data/nixarr";
     fsType = "zfs";
