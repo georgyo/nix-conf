@@ -248,7 +248,6 @@ with pkgs;
     hashedPassword = "$y$jFT$vdqpPuiuE4qydpZCmz0aW1$ZWUDLC1zZ.P/LH4du3GDyj6tPr1GRdr18EE7nilthH7";
     extraGroups = [
       "wheel"
-      "docker"
     ];
   };
 

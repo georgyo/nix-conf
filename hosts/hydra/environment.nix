@@ -20,7 +20,6 @@ in
     curl
     htop
     dool
-    docker-compose
     whois
     my-python3
     wireguard-tools
