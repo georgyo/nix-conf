@@ -13,7 +13,7 @@
     locations."/" = {
       recommendedProxySettings = true;
       proxyWebsockets = true;
-      proxyPass = "http://192.168.55.14:8001";
+      proxyPass = "http://${config.shammtainers.avalon.ip}:8001";
     };
   };
 
@@ -28,7 +28,7 @@
     locations."/" = {
       recommendedProxySettings = true;
       proxyWebsockets = true;
-      proxyPass = "http://192.168.55.14:8002";
+      proxyPass = "http://${config.shammtainers.avalon.ip}:8002";
     };
   };
 
@@ -52,7 +52,7 @@
     locations."/api" = {
       recommendedProxySettings = true;
       proxyWebsockets = true;
-      proxyPass = "http://192.168.55.14:8001";
+      proxyPass = "http://${config.shammtainers.avalon.ip}:8001";
       extraConfig = ''
         add_header Access-Control-Allow-Origin $avalon_api_cors always;
         add_header Access-Control-Allow-Methods "GET, HEAD, POST, PUT, PATCH, DELETE, OPTIONS" always;
@@ -67,19 +67,10 @@
     };
   };
 
-  containers.avalon = {
-    autoStart = true;
-    hostBridge = "virtbr0";
-    privateNetwork = true;
-    extraFlags = [ "-U" ];
-    enableTun = true;
-
+  shammtainers.avalon = {
     config =
       { ... }:
       {
-        nixpkgs.pkgs = pkgs;
-        imports = [ (import ../common.nix "avalon") ];
-
         networking.firewall.allowedTCPPorts = [
           8001
           8002

@@ -1,9 +1,9 @@
 # Edit this configuration file to define what should be installed on
 # your system. Help is available in the configuration.nix(5) man page, on
 # https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
-inputs:
 {
   config,
+  inputs,
   lib,
   pkgs,
   ...
@@ -57,26 +57,8 @@ inputs:
       "steam-unwrapped"
     ];
   programs = {
-    zsh = rec {
-      enable = true;
-      enableBashCompletion = true;
-      shellInit = ''
-        source ${pkgs.grml-zsh-config}/etc/zsh/zshrc
-      '';
-      loginShellInit = shellInit;
-      interactiveShellInit = shellInit;
-
-    };
-
     git.enable = true;
-    tmux.enable = true;
-    bash.completion.enable = true;
-    mosh.enable = true;
-    mtr.enable = true;
-    nh = {
-      enable = true;
-      flake = "/etc/nixos";
-    };
+    nh.flake = "/etc/nixos";
     neovim = {
       enable = true;
       viAlias = true;
@@ -136,23 +118,7 @@ inputs:
   # root_squash so a random host on the network can't write as root.
   services.nfs.server.exports = "/mnt/data/media        192.168.1.118(rw,async,no_wdelay,no_root_squash,insecure_locks,sec=sys,anonuid=1025,anongid=100)	192.168.1.148(rw,async,no_wdelay,no_root_squash,insecure_locks,sec=sys,anonuid=1025,anongid=100)	192.168.1.0/24(rw,async,no_wdelay,root_squash,insecure_locks,sec=sys,anonuid=1025,anongid=100)	192.168.0.0/24(rw,async,no_wdelay,crossmnt,root_squash,insecure_locks,sec=sys,anonuid=1025,anongid=100)";
 
-  users.users.root.shell = pkgs.zsh;
-
-  users.extraUsers.shammas = {
-    isNormalUser = true;
-    createHome = true;
-    uid = 1000;
-    shell = pkgs.zsh;
-    extraGroups = [ "wheel" ];
-    openssh.authorizedKeys.keys = [
-      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHIR85OQWCKZz8AofJcLO48UnvVlXZaKGlelYOx6WITP shammas@glap"
-      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKrAxJtkMUjVhFJ2o5UPXbQLn8Q92c3g4xuCjCBtNmnz shammas@bigtower"
-      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKhItTwa8QPZ+HuLEzAtYzD5U+HmE53QAsahdjHGx8rm 1password"
-      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGF99yGzL9/m2X8W1ea6gjifSY4s2dinLhUijuYbgfaX georg@DESKTOP-AIUJF2H"
-      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOnJ+uG3t57MAdhYyvZhYULS5XYkqfAxWh//iBGblVaz shammas@gtmlap"
-    ];
-
-  };
+  users.extraUsers.shammas.extraGroups = [ "wheel" ];
 
   users.extraUsers.nowossjolka = {
     isNormalUser = true;

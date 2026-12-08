@@ -41,5 +41,6 @@
     # ./authelia
     ./niks3
     ./tranquil-pds
+    ./shammtainers.nix
   ];
 }

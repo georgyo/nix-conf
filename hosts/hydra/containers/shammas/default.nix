@@ -1,18 +1,9 @@
 { config, pkgs, ... }:
 {
-  containers.shammas = {
-    autoStart = true;
-    hostBridge = "virtbr0";
-    privateNetwork = true;
-    extraFlags = [ "-U" ];
-    enableTun = true;
-
+  shammtainers.shammas = {
     config =
       { ... }:
       {
-        nixpkgs.pkgs = pkgs;
-        imports = [ (import ../common.nix "shammas") ];
-
         networking.firewall.allowedUDPPorts = [ 443 ];
 
         services.nginx = {

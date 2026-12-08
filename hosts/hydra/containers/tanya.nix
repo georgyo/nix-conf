@@ -18,19 +18,11 @@ let
 in
 {
 
-  containers.tanya = {
-    autoStart = true;
-    hostBridge = "virtbr0";
-    privateNetwork = true;
-    extraFlags = [ "-U" ];
-    enableTun = true;
-
+  shammtainers.tanya = {
     config =
       { ... }:
       {
-        nixpkgs.pkgs = pkgs;
         imports = [
-          (import ./common.nix "tanya")
           (import ./modules/cloudflare_remoteip.nix "wordpress")
         ];
 

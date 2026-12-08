@@ -1,19 +1,10 @@
 { config, pkgs, ... }:
 
 {
-  containers.derp = {
-    autoStart = true;
-    hostBridge = "virtbr0";
-    privateNetwork = true;
-    extraFlags = [ "-U" ];
-    enableTun = true;
-
+  shammtainers.derp = {
     config =
       { ... }:
       {
-        nixpkgs.pkgs = pkgs;
-        imports = [ (import ./common.nix "derp") ];
-
         networking.firewall.allowedUDPPorts = [ 443 ];
         networking.firewall.allowedTCPPorts = [
           80

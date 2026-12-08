@@ -1,18 +1,9 @@
 { pkgs, ... }:
 {
-  containers.forge = {
-    autoStart = true;
-    hostBridge = "virtbr0";
-    privateNetwork = true;
-    extraFlags = [ "-U" ];
-    enableTun = true;
-
+  shammtainers.forge = {
     config =
       { config, ... }:
       {
-        nixpkgs.pkgs = pkgs;
-        imports = [ (import ./common.nix "forge") ];
-
         networking.firewall.allowedUDPPorts = [ 443 ];
         networking.firewall.allowedTCPPorts = [
           2222
