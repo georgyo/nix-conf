@@ -119,7 +119,6 @@ with pkgs;
         80
         443
         8000
-        8080
         8448
         3478
         3479
@@ -150,14 +149,6 @@ with pkgs;
         }
       ];
       allowPing = true;
-      extraForwardRules = ''
-        iifname eth0 ip daddr 172.104.15.252 accept
-        iifname eth0 ip daddr 192.168.181.165 accept
-        iifname eth0 ip daddr 23.239.10.144 accept
-        iifname eth0 ip daddr 23.239.10.184 accept
-        iifname eth0 ip daddr 23.239.9.39 accept
-        iifname eth0 ip daddr 66.228.36.99 accept
-      '';
       logRefusedConnections = false;
       trustedInterfaces = [
         "virtbr0"
@@ -190,6 +181,9 @@ with pkgs;
     enable = true;
     authorizedKeysFiles = [ "/etc/ssh/authorized_keys.d/%u" ];
     settings = {
+      # Keys only. The account password is still used for sudo and the console.
+      PasswordAuthentication = false;
+      KbdInteractiveAuthentication = false;
       ModuliFile = "${pkgs.runCommand "moduli" { } ''
         ${pkgs.gawk}/bin/awk '$5 >= 3071' ${config.programs.ssh.package}/etc/ssh/moduli > $out
       ''}";
