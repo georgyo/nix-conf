@@ -16,12 +16,12 @@
     '';
     locations."/" = {
       recommendedProxySettings = true;
-      proxyPass = "http://192.168.55.21:3000";
+      proxyPass = "http://${config.shammtainers.tranquil-pds.ip}:3000";
     };
     locations."/xrpc/" = {
       recommendedProxySettings = true;
       proxyWebsockets = true;
-      proxyPass = "http://192.168.55.21:3000";
+      proxyPass = "http://${config.shammtainers.tranquil-pds.ip}:3000";
       extraConfig = ''
         proxy_read_timeout 86400;
         proxy_send_timeout 86400;
@@ -31,19 +31,11 @@
     };
   };
 
-  containers.tranquil-pds = {
-    autoStart = true;
-    hostBridge = "virtbr0";
-    privateNetwork = true;
-    extraFlags = [ "-U" ];
-    enableTun = true;
-
+  shammtainers.tranquil-pds = {
     config =
       { config, ... }:
       {
-        nixpkgs.pkgs = pkgs;
         imports = [
-          (import ../common.nix "tranquil-pds")
           inputs.sops-nix.nixosModules.sops
         ];
 

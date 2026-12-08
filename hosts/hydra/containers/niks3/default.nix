@@ -17,23 +17,15 @@
     locations."/" = {
       recommendedProxySettings = true;
       proxyWebsockets = true;
-      proxyPass = "http://192.168.55.20:5751";
+      proxyPass = "http://${config.shammtainers.niks3.ip}:5751";
     };
   };
 
-  containers.niks3 = {
-    autoStart = true;
-    hostBridge = "virtbr0";
-    privateNetwork = true;
-    extraFlags = [ "-U" ];
-    enableTun = true;
-
+  shammtainers.niks3 = {
     config =
       { config, ... }:
       {
-        nixpkgs.pkgs = pkgs;
         imports = [
-          (import ../common.nix "niks3")
           inputs.niks3.nixosModules.niks3
           inputs.sops-nix.nixosModules.sops
 
