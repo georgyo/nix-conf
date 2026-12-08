@@ -28,7 +28,6 @@
   boot.kernelParams = [
     "console=ttyS0,19200n8"
     "systemd.unified_cgroup_hierarchy=true"
-    "mitigations=off"
   ];
   boot.loader.grub.device = "/dev/disk/by-path/pci-0000:00:02.0-scsi-0:0:0:0";
   boot.loader.grub.extraConfig = ''
