@@ -29,16 +29,13 @@
   };
 
   imports = [
-    ./nextcloud.nix
     ./nycr6.nix
     ./shammas
     ./tanya.nix
     ./avalon
     ./forge.nix
     ./derp.nix
-    # ./surrealdb
     ./pocketid
-    # ./authelia
     ./niks3
     ./tranquil-pds
     ./shammtainers.nix

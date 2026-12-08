@@ -36,7 +36,6 @@ with pkgs;
     "net.ipv4.tcp_rmem" = "8192 262144 536870912";
     "net.ipv4.tcp_wmem" = "4096 16384 536870912";
     "net.ipv4.tcp_adv_win_scale" = "-2";
-    "net.ipv4.tcp_collapse_max_bytes" = "6291456";
     "net.ipv4.tcp_notsent_lowat" = "131072";
     "net.ipv6.conf.all.forwarding" = 1;
     "net.core.default_qdisc" = "fq";

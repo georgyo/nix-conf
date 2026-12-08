@@ -25,7 +25,6 @@
     ./networking.nix
     ./smart.nix
     ./jellyfin.nix
-    ./steamvm
   ];
 
   # Set your time zone.
@@ -53,8 +52,6 @@
     builtins.elem (lib.getName pkg) [
       "plexmediaserver"
       "unrar"
-      "steamcmd"
-      "steam-unwrapped"
     ];
   programs = {
     git.enable = true;
