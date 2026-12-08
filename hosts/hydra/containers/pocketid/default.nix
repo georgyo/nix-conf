@@ -1,5 +1,6 @@
 {
   config,
+  inputs,
   lib,
   pkgs,
   ...
@@ -35,7 +36,7 @@
         nixpkgs.pkgs = pkgs;
         imports = [
           (import ../common.nix "pocketid")
-          pkgs.flakeInputs.sops-nix.nixosModules.sops
+          inputs.sops-nix.nixosModules.sops
         ];
 
         networking.firewall.allowedUDPPorts = [ ];

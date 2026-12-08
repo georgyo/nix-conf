@@ -7,7 +7,7 @@ in
     { pkgs, ... }:
     {
       imports = [
-        (import (self + /hosts/bnas/configuration.nix) inputs)
+        (self + /hosts/bnas/configuration.nix)
         inputs.agenix.nixosModules.default
         inputs.self.nixosModule
       ];

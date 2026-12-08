@@ -180,8 +180,6 @@ with pkgs;
     };
   };
 
-  services.dbus.implementation = "broker";
-
   security.pam.sshAgentAuth = {
     enable = true;
     authorizedKeysFiles = [ "/etc/ssh/authorized_keys.d/%u" ];
@@ -247,23 +245,11 @@ with pkgs;
   };
 
   # Define a user account. Don't forget to set a password with ‘passwd’.
-  users.users.root.shell = pkgs.zsh;
   users.extraUsers.shammas = {
-    isNormalUser = true;
-    createHome = true;
-    uid = 1000;
-    shell = pkgs.zsh;
     hashedPassword = "$y$jFT$vdqpPuiuE4qydpZCmz0aW1$ZWUDLC1zZ.P/LH4du3GDyj6tPr1GRdr18EE7nilthH7";
     extraGroups = [
       "wheel"
       "docker"
-    ];
-    openssh.authorizedKeys.keys = [
-      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHIR85OQWCKZz8AofJcLO48UnvVlXZaKGlelYOx6WITP shammas@glap"
-      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKrAxJtkMUjVhFJ2o5UPXbQLn8Q92c3g4xuCjCBtNmnz shammas@bigtower"
-      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKhItTwa8QPZ+HuLEzAtYzD5U+HmE53QAsahdjHGx8rm 1password"
-      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGF99yGzL9/m2X8W1ea6gjifSY4s2dinLhUijuYbgfaX georg@DESKTOP-AIUJF2H"
-      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOnJ+uG3t57MAdhYyvZhYULS5XYkqfAxWh//iBGblVaz shammas@gtmlap"
     ];
   };
 

@@ -1,4 +1,9 @@
-{ config, pkgs, ... }:
+{
+  config,
+  inputs,
+  pkgs,
+  ...
+}:
 {
 
   services.nginx.virtualHosts."pds.shamm.as" = {
@@ -39,7 +44,7 @@
         nixpkgs.pkgs = pkgs;
         imports = [
           (import ../common.nix "tranquil-pds")
-          pkgs.flakeInputs.sops-nix.nixosModules.sops
+          inputs.sops-nix.nixosModules.sops
         ];
 
         networking.firewall.allowedUDPPorts = [ ];

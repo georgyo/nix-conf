@@ -1,4 +1,9 @@
-{ config, pkgs, ... }:
+{
+  config,
+  inputs,
+  pkgs,
+  ...
+}:
 {
 
   services.nginx.virtualHosts."niks3.fu.io" = {
@@ -29,8 +34,8 @@
         nixpkgs.pkgs = pkgs;
         imports = [
           (import ../common.nix "niks3")
-          pkgs.flakeInputs.niks3.nixosModules.niks3
-          pkgs.flakeInputs.sops-nix.nixosModules.sops
+          inputs.niks3.nixosModules.niks3
+          inputs.sops-nix.nixosModules.sops
 
         ];
         sops = {

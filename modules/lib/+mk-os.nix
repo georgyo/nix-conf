@@ -16,8 +16,11 @@ let
   ];
 
   # Extra patches (e.g. pkgs.fetchpatch) can be appended here.
-  nixpkgsPatches = pkgs: localPatches ++ [
-  ];
+  nixpkgsPatches =
+    pkgs:
+    localPatches
+    ++ [
+    ];
 
   # Re-instantiate the nixpkgs flake from the patched source, keeping the
   # original input's rev/lastModified metadata.
@@ -43,6 +46,7 @@ let
     system: cls: name:
     (patchNixpkgs system).lib.nixosSystem {
       inherit system;
+      specialArgs = { inherit inputs; };
       modules = [
         inputs.self.modules.nixos.${cls}
         inputs.self.modules.nixos.${name}

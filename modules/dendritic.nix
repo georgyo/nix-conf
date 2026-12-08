@@ -1,10 +1,6 @@
 { inputs, ... }:
 {
-
-  imports = [ inputs.flake-file.flakeModules.dendritic ];
-
-  flake-file.inputs = {
-    flake-file.url = "github:vic/flake-file";
-  };
-
+  # Provides the `flake.modules.<class>.<name>` option that every file under
+  # ./modules contributes to (the "dendritic" layout).
+  imports = [ inputs.flake-parts.flakeModules.modules ];
 }
