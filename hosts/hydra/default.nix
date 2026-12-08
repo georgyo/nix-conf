@@ -256,7 +256,6 @@ with pkgs;
     hashedPassword = "$y$jFT$vdqpPuiuE4qydpZCmz0aW1$ZWUDLC1zZ.P/LH4du3GDyj6tPr1GRdr18EE7nilthH7";
     extraGroups = [
       "wheel"
-      "docker"
     ];
     openssh.authorizedKeys.keys = [
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHIR85OQWCKZz8AofJcLO48UnvVlXZaKGlelYOx6WITP shammas@glap"

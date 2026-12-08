@@ -116,7 +116,7 @@
             DynamicUser = true;
             ProtectSystem = true;
             ProtectHome = true;
-            RuntimeDirectory = "avalon";
+            RuntimeDirectory = "avalon-beta";
             ConfigurationDirectory = "avalon";
           };
         };

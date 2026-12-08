@@ -102,6 +102,8 @@ inputs:
     nix-ld.enable = true;
   };
 
+  environment.variables.EDITOR = "nvim";
+
   security.pam.zfs.enable = true;
 
   environment.systemPackages = with pkgs; [
