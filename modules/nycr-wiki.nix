@@ -14,11 +14,6 @@
 # Nothing here is used by hydra yet; nycr6 still serves the hand-managed tree.
 { inputs, lib, ... }:
 {
-  flake-file.inputs.nycr-wiki = {
-    url = "./hosts/hydra/containers/nycr6/wiki";
-    inputs.nixpkgs.follows = "nixpkgs";
-  };
-
   perSystem =
     { system, pkgs, ... }:
     let
