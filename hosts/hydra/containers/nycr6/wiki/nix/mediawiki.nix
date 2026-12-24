@@ -126,6 +126,9 @@ stdenvNoCC.mkDerivation {
     # 3. Composer downloads: vendor/ and Composer-installed extensions/skins.
     cp -r ${composerDeps}/vendor $out/vendor
     chmod -R u+w $out/vendor
+    # Left out of the FOD because it depends on the Composer version.
+    cp ${php.packages.composer}/share/php/composer/src/Composer/InstalledVersions.php \
+      $out/vendor/composer/InstalledVersions.php
     for d in ${composerDeps}/extensions/* ${composerDeps}/skins/*; do
       [ -e "$d" ] || continue
       rel=''${d#${composerDeps}/}

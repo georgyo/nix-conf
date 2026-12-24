@@ -314,21 +314,25 @@ LocalSettings.php have been moved (see the warning below), nycr6.nix could
 use the input like this:
 
 ```nix
-# nycr6.nix (inside the container config). nix-conf's hydra overlay exposes
-# the flake inputs as pkgs.flakeInputs.
+# nycr6.nix. Add `inputs` to the arguments of the outer module (mk-os passes it
+# in specialArgs; the container's own module does not receive it).
 let
-  wiki = pkgs.flakeInputs.nycr-wiki.packages.${pkgs.stdenv.hostPlatform.system}.mediawiki.override {
+  wiki = inputs.nycr-wiki.packages.${pkgs.stdenv.hostPlatform.system}.mediawiki.override {
     localSettings = "/var/lib/nycr-wiki/LocalSettings.php";
     imagesDir = "/var/lib/nycr-wiki/images";
     cacheDir = "/var/cache/nycr-wiki";
   };
 in {
+  # Inside shammtainers.nycr6.config:
   systemd.tmpfiles.rules = [
     "d /var/lib/nycr-wiki 0750 nginx nginx -"
     "d /var/lib/nycr-wiki/images 0755 nginx nginx -"
     "d /var/cache/nycr-wiki 0750 nginx nginx -"
     "L+ /srv/http/wiki.nycresistor.com/w - - - - ${wiki}"
   ];
+  # Files in the store all have mtime 1, so opcache cannot tell that /w moved
+  # to a new tree. Restart PHP-FPM whenever the tree changes.
+  systemd.services.phpfpm-web.restartTriggers = [ wiki ];
   # Keep nycr6's own phpPackage (same extensions as passthru.php, plus php.ini
   # tuning); with nixpkgs.follows it is built from the same PHP.
 }
@@ -336,8 +340,8 @@ in {
 
 With `/w` as a symlink, nginx's existing `root`, the `try_files` rules and
 `SCRIPT_FILENAME = $document_root$fastcgi_script_name` all keep working.
-Each deploy then repoints the symlink, runs `update.php` and reloads php-fpm
-(which drops cached paths and opcache entries for the old tree).
+A deploy repoints the symlink and restarts php-fpm (which drops cached paths
+and opcache entries for the old tree). Run `update.php` after each deploy.
 
 **Migration warning:** `L+` *replaces* whatever is at the path. Today
 `/srv/http/wiki.nycresistor.com/w` is the real hand-managed tree, and the

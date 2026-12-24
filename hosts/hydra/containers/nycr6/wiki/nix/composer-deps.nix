@@ -94,6 +94,10 @@ stdenvNoCC.mkDerivation {
     fi
     # Strip VCS metadata in case anything was installed from source.
     find $out -name .git -prune -exec rm -rf {} +
+    # A verbatim copy of a file from the Composer that ran the install, so it
+    # would tie this fixed hash to the nixpkgs revision. mediawiki.nix puts
+    # it back.
+    rm $out/vendor/composer/InstalledVersions.php
     runHook postInstall
   '';
 
