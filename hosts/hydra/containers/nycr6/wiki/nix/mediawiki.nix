@@ -45,7 +45,11 @@ let
   # Extensions and skins installed by Composer, read from composer.lock.
   # composer/installers names the directory after extra.installer-name, or
   # else CamelCases the package name ("semantic-media-wiki" -> SemanticMediaWiki).
-  camel = s: lib.concatMapStrings (w: lib.toUpper (lib.substring 0 1 w) + lib.substring 1 (-1) w) (lib.splitString "-" s);
+  camel =
+    s:
+    lib.concatMapStrings (w: lib.toUpper (lib.substring 0 1 w) + lib.substring 1 (-1) w) (
+      lib.splitString "-" s
+    );
   lockPackages = (lib.importJSON ../composer/composer.lock).packages;
   composerInstalled =
     type:

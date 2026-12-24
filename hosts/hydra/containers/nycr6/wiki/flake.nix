@@ -125,7 +125,9 @@
       # input of another flake (nix-conf), that flake's lock file decides the
       # revisions, and they can lag behind or move past ours.
       sourceInputs = lib.filter (n: n != "nixpkgs") (lib.attrNames lock.nodes.root.inputs);
-      outOfSync = lib.filter (n: (inputs.${n}.rev or null) != ((lockNode n).locked.rev or null)) sourceInputs;
+      outOfSync = lib.filter (
+        n: (inputs.${n}.rev or null) != ((lockNode n).locked.rev or null)
+      ) sourceInputs;
 
       mkPackages =
         pkgs:
@@ -200,9 +202,15 @@
           };
         in
         {
-          update = mkApp "nycr-wiki-update" "Update all sources, composer.lock and the vendor hash" ./scripts/update.sh;
-          set-branch = mkApp "nycr-wiki-set-branch" "Switch to another MediaWiki release branch" ./scripts/set-branch.sh;
-          smoke-test = mkApp "nycr-wiki-smoke-test" "Install a throwaway SQLite wiki and exercise the tree" ./scripts/smoke-test.sh;
+          update =
+            mkApp "nycr-wiki-update" "Update all sources, composer.lock and the vendor hash"
+              ./scripts/update.sh;
+          set-branch =
+            mkApp "nycr-wiki-set-branch" "Switch to another MediaWiki release branch"
+              ./scripts/set-branch.sh;
+          smoke-test =
+            mkApp "nycr-wiki-smoke-test" "Install a throwaway SQLite wiki and exercise the tree"
+              ./scripts/smoke-test.sh;
         }
       );
 
@@ -218,8 +226,9 @@
         {
           inherit (p) mediawiki;
           release-branch-consistent =
-            assert lib.assertMsg (mismatched == [ ])
-              "inputs not on release branch ${releaseBranch}: ${toString mismatched}";
+            assert lib.assertMsg (
+              mismatched == [ ]
+            ) "inputs not on release branch ${releaseBranch}: ${toString mismatched}";
             pkgs.runCommand "release-branch-consistent" { } "touch $out";
           # composer.lock was resolved against the composer.json files in the
           # sources being built. The tree also refuses to build otherwise;
