@@ -1,0 +1,297 @@
+{
+  "nodes": {
+    "ext-AntiSpoof": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798086932,
+        "narHash": "sha256-1hjibpofH/2Piia03HUh56lpPMJ5rrEZd8etW1r6q4U=",
+        "ref": "REL1_45",
+        "rev": "73e9145431406f47e058b3213efd1098ee4e5754",
+        "shallow": true,
+        "type": "git",
+        "url": "https://gerrit.wikimedia.org/r/mediawiki/extensions/AntiSpoof"
+      },
+      "original": {
+        "ref": "REL1_45",
+        "shallow": true,
+        "type": "git",
+        "url": "https://gerrit.wikimedia.org/r/mediawiki/extensions/AntiSpoof"
+      }
+    },
+    "ext-CodeMirror": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798086958,
+        "narHash": "sha256-eSCGMh67EClhxg5GAGkaIMTgz0N220wh0EYMPEWhULg=",
+        "ref": "REL1_45",
+        "rev": "eac9b713f578841188bd26afa5fa49fcc61f7eb3",
+        "shallow": true,
+        "type": "git",
+        "url": "https://gerrit.wikimedia.org/r/mediawiki/extensions/CodeMirror"
+      },
+      "original": {
+        "ref": "REL1_45",
+        "shallow": true,
+        "type": "git",
+        "url": "https://gerrit.wikimedia.org/r/mediawiki/extensions/CodeMirror"
+      }
+    },
+    "ext-EmailAuthorization": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798086975,
+        "narHash": "sha256-YlsCsD2apP73t6P7AZdMQB8W5Gya7Eof7aApGb9ICLI=",
+        "ref": "REL1_45",
+        "rev": "e7b77b4bc2a6a673f659915974f21c89641043aa",
+        "shallow": true,
+        "submodules": true,
+        "type": "git",
+        "url": "https://gerrit.wikimedia.org/r/mediawiki/extensions/EmailAuthorization"
+      },
+      "original": {
+        "ref": "REL1_45",
+        "shallow": true,
+        "submodules": true,
+        "type": "git",
+        "url": "https://gerrit.wikimedia.org/r/mediawiki/extensions/EmailAuthorization"
+      }
+    },
+    "ext-IPInfo": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798086998,
+        "narHash": "sha256-izmXaDHC1PSGWboYlgxA0WpE+eBK8VJg5+G/wAVkqmI=",
+        "ref": "REL1_45",
+        "rev": "26c659d36e04432322344d64092b7ac727dfa6fb",
+        "shallow": true,
+        "type": "git",
+        "url": "https://gerrit.wikimedia.org/r/mediawiki/extensions/IPInfo"
+      },
+      "original": {
+        "ref": "REL1_45",
+        "shallow": true,
+        "type": "git",
+        "url": "https://gerrit.wikimedia.org/r/mediawiki/extensions/IPInfo"
+      }
+    },
+    "ext-Interwiki": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797560653,
+        "narHash": "sha256-YIVIpGQXNzDqEJNfKReN1DR2sLqX1mkYKq/cEW0D5+Y=",
+        "ref": "REL1_45",
+        "rev": "e94ee23fb489fc1b369333a7101ba5d8b2056d19",
+        "shallow": true,
+        "type": "git",
+        "url": "https://gerrit.wikimedia.org/r/mediawiki/extensions/Interwiki"
+      },
+      "original": {
+        "ref": "REL1_45",
+        "shallow": true,
+        "type": "git",
+        "url": "https://gerrit.wikimedia.org/r/mediawiki/extensions/Interwiki"
+      }
+    },
+    "ext-MobileApp": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798087017,
+        "narHash": "sha256-Fe1AqLsrnxa0kZq1wvObDpN6f/lWHJ3JGR9jvIegKQQ=",
+        "ref": "REL1_45",
+        "rev": "61b9638ae39c370a4ed67ea26a33f8b78e2c3751",
+        "shallow": true,
+        "type": "git",
+        "url": "https://gerrit.wikimedia.org/r/mediawiki/extensions/MobileApp"
+      },
+      "original": {
+        "ref": "REL1_45",
+        "shallow": true,
+        "type": "git",
+        "url": "https://gerrit.wikimedia.org/r/mediawiki/extensions/MobileApp"
+      }
+    },
+    "ext-MobileFrontend": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798087017,
+        "narHash": "sha256-hctFOfl9ShRc23V5Wr7OQI4T8VP4umVAZoR6/ZU1zU8=",
+        "ref": "REL1_45",
+        "rev": "68ba1f268aea1b33e2d5aa7703ada1a48d67768a",
+        "shallow": true,
+        "type": "git",
+        "url": "https://gerrit.wikimedia.org/r/mediawiki/extensions/MobileFrontend"
+      },
+      "original": {
+        "ref": "REL1_45",
+        "shallow": true,
+        "type": "git",
+        "url": "https://gerrit.wikimedia.org/r/mediawiki/extensions/MobileFrontend"
+      }
+    },
+    "ext-PluggableAuth": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798087041,
+        "narHash": "sha256-OEGmsXjJZFe3j1q3/yUBgYWgZvXbLZSG6ErVhAB08Zo=",
+        "ref": "REL1_45",
+        "rev": "d661299f0b0d80c6e71662c6c546fc071bb601de",
+        "shallow": true,
+        "type": "git",
+        "url": "https://gerrit.wikimedia.org/r/mediawiki/extensions/PluggableAuth"
+      },
+      "original": {
+        "ref": "REL1_45",
+        "shallow": true,
+        "type": "git",
+        "url": "https://gerrit.wikimedia.org/r/mediawiki/extensions/PluggableAuth"
+      }
+    },
+    "ext-SmiteSpam": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798087064,
+        "narHash": "sha256-lPq0zJxEAJBnI/d0y4vqvhSWyuIWvFq0bmNB55Tu+b0=",
+        "ref": "REL1_45",
+        "rev": "12f8a6f9e0ac6c211d429bc57368e49d8fdbbc4b",
+        "shallow": true,
+        "type": "git",
+        "url": "https://gerrit.wikimedia.org/r/mediawiki/extensions/SmiteSpam"
+      },
+      "original": {
+        "ref": "REL1_45",
+        "shallow": true,
+        "type": "git",
+        "url": "https://gerrit.wikimedia.org/r/mediawiki/extensions/SmiteSpam"
+      }
+    },
+    "ext-StopForumSpam": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798087069,
+        "narHash": "sha256-k7ewo9qV/OURLAag4RyPe2X6f3lg1O4cMiDpe8siVu8=",
+        "ref": "REL1_45",
+        "rev": "0ae8ae2c6f31f5c2266f3f802102b293cc1dfe1a",
+        "shallow": true,
+        "type": "git",
+        "url": "https://gerrit.wikimedia.org/r/mediawiki/extensions/StopForumSpam"
+      },
+      "original": {
+        "ref": "REL1_45",
+        "shallow": true,
+        "type": "git",
+        "url": "https://gerrit.wikimedia.org/r/mediawiki/extensions/StopForumSpam"
+      }
+    },
+    "ext-UserMerge": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798087085,
+        "narHash": "sha256-MRHOvXcdP0AVxCVoZrt+CetTBQBTTbtiCRQAtEsUX6s=",
+        "ref": "REL1_45",
+        "rev": "0956944b52bdd425f6c4fdb4079e90f1d0c5995e",
+        "shallow": true,
+        "type": "git",
+        "url": "https://gerrit.wikimedia.org/r/mediawiki/extensions/UserMerge"
+      },
+      "original": {
+        "ref": "REL1_45",
+        "shallow": true,
+        "type": "git",
+        "url": "https://gerrit.wikimedia.org/r/mediawiki/extensions/UserMerge"
+      }
+    },
+    "mediawiki": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798088029,
+        "narHash": "sha256-HXCYZej6jhamJl77xFaITyb4hQfGWwPDIh2QKEqv3V4=",
+        "ref": "REL1_45",
+        "rev": "58d8bc8ec2446d50ce8a870f54ebfcd8cb465876",
+        "shallow": true,
+        "submodules": true,
+        "type": "git",
+        "url": "https://gerrit.wikimedia.org/r/mediawiki/core"
+      },
+      "original": {
+        "ref": "REL1_45",
+        "shallow": true,
+        "submodules": true,
+        "type": "git",
+        "url": "https://gerrit.wikimedia.org/r/mediawiki/core"
+      }
+    },
+    "nixpkgs": {
+      "locked": {
+        "lastModified": 1797460341,
+        "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nixos",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "root": {
+      "inputs": {
+        "ext-AntiSpoof": "ext-AntiSpoof",
+        "ext-CodeMirror": "ext-CodeMirror",
+        "ext-EmailAuthorization": "ext-EmailAuthorization",
+        "ext-IPInfo": "ext-IPInfo",
+        "ext-Interwiki": "ext-Interwiki",
+        "ext-MobileApp": "ext-MobileApp",
+        "ext-MobileFrontend": "ext-MobileFrontend",
+        "ext-PluggableAuth": "ext-PluggableAuth",
+        "ext-SmiteSpam": "ext-SmiteSpam",
+        "ext-StopForumSpam": "ext-StopForumSpam",
+        "ext-UserMerge": "ext-UserMerge",
+        "mediawiki": "mediawiki",
+        "nixpkgs": "nixpkgs",
+        "skin-CologneBlue": "skin-CologneBlue",
+        "skin-Modern": "skin-Modern"
+      }
+    },
+    "skin-CologneBlue": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798087355,
+        "narHash": "sha256-dpSvpNQdHInbrvD72excwPcLYxmMolE9UzFxHifaH0I=",
+        "ref": "REL1_45",
+        "rev": "5096cde639dd1c697c6c4021efbeaa2d20cf2f05",
+        "shallow": true,
+        "type": "git",
+        "url": "https://gerrit.wikimedia.org/r/mediawiki/skins/CologneBlue"
+      },
+      "original": {
+        "ref": "REL1_45",
+        "shallow": true,
+        "type": "git",
+        "url": "https://gerrit.wikimedia.org/r/mediawiki/skins/CologneBlue"
+      }
+    },
+    "skin-Modern": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798087358,
+        "narHash": "sha256-t9dfmrCCeWgpWvrg7sAIwzA9HyZfl6Gnv39sJrGlxjA=",
+        "ref": "REL1_45",
+        "rev": "dfa5996546212bb09cb8d4905eab5589fa0f756f",
+        "shallow": true,
+        "type": "git",
+        "url": "https://gerrit.wikimedia.org/r/mediawiki/skins/Modern"
+      },
+      "original": {
+        "ref": "REL1_45",
+        "shallow": true,
+        "type": "git",
+        "url": "https://gerrit.wikimedia.org/r/mediawiki/skins/Modern"
+      }
+    }
+  },
+  "root": "root",
+  "version": 7
+}
