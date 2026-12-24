@@ -32,25 +32,17 @@ let
 in
 {
 
-  containers.nycr6 = {
-    autoStart = true;
-    hostBridge = "virtbr0";
-    privateNetwork = true;
-    extraFlags = [ "-U" ];
-    enableTun = true;
+  containers.nycr6.bindMounts.geoip = {
+    mountPoint = "/var/lib/GeoIP";
+    hostPath = "/var/lib/GeoIP";
+    isReadOnly = true;
+  };
 
-    bindMounts.geoip = {
-      mountPoint = "/var/lib/GeoIP";
-      hostPath = "/var/lib/GeoIP";
-      isReadOnly = true;
-    };
-
+  shammtainers.nycr6 = {
     config =
       { ... }:
       {
-        nixpkgs.pkgs = pkgs;
         imports = [
-          (import ./common.nix "nycr6")
           (import ./modules/cloudflare_remoteip.nix "wiki")
         ];
 

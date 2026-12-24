@@ -123,7 +123,6 @@ in
           enableJIT = true;
         };
 
-        age.secrets.autobrr-session.file = ./secrets/autobrr-session.age;
         services.autobrr = {
           enable = true;
           settings = {

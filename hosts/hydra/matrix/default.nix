@@ -6,38 +6,14 @@
 }:
 
 let
-  nycr-element-web = pkgs.element-web.override {
-    conf = {
-      default_server_config = {
-        "m.homeserver" = {
-          base_url = "https://nycr.chat";
-          server_name = "nycr.chat";
-        };
-        "m.identity_server" = {
-          base_url = "https://vector.im";
-        };
-      };
-      defaultCountryCode = "US";
-      showLabsSettings = true;
-      "enable_presence_by_hs_url" = {
-        "https://matrix.org" = true;
-        "https://matrix-client.matrix.org" = false;
-      };
-      jitsi.preferredDomain = "meet.nycr.chat";
-    };
-  };
-
   baseUrl = "https://nycr.chat:443";
   clientConfig = {
     "m.homeserver" = {
       "base_url" = baseUrl;
     };
-    "org.matrix.msc3575.proxy" = {
-      "url" = "https://syncv3.nycr.chat";
-    };
   };
   mkWellKnown = data: ''
-    add_header Content-Type application/json;
+    default_type application/json;
     add_header Access-Control-Allow-Origin *;
     return 200 '${builtins.toJSON data}';
   '';
@@ -168,12 +144,6 @@ in
       quic = true;
       locations."= /.well-known/matrix/client".extraConfig = mkWellKnown clientConfig;
       locations."/".proxyPass = "http://127.0.0.1:8447";
-    };
-    virtualHosts."syncv3.nycr.chat" = {
-      forceSSL = true;
-      enableACME = true;
-      quic = true;
-      locations."/".proxyPass = "http://127.0.0.1:8009";
     };
     virtualHosts."matrix.nycr.chat" = {
       forceSSL = true;

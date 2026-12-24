@@ -3,7 +3,6 @@ keys:
   - &hydra_host age1yekmwz9jlrhuwxqsc28wxs4er3aeuua6g5kjn7qz0kqgagdsxegqysghxp
   - &hydra_pgp 46CE7FF89C5B5C099224F63BDA4450E18B0B0C49
   - &pocketid_host age13y0ewtnlh46ncnzu54svglam03s5a9qwvh6afqpgjlqm6y3mjq2qg08w4u
-  - &authelia_host age1svtgcez4ts4tey7cnudsuthyyt5eewv7t626m23u8s0mcluxmv2sdygcz0
   - &niks3_host age1gng3uhs9j0rnax8jaa7c2qqsz74jq3rc6xuevqvsg4qthj90xvnqm5h9ru
   - &pds_host age1xdfgm0pgdxgfkqllfh9gxle69a0sqeg0txaxa9jgs86enx25wulstuz755
 creation_rules:
@@ -15,14 +14,6 @@ creation_rules:
         - *hydra_root
         - *hydra_host
         - *pocketid_host
-  - path_regex: hosts/hydra/containers/authelia/secrets/.*$
-    key_groups:
-    - pgp:
-        - *hydra_pgp
-      age:
-        - *hydra_root
-        - *hydra_host
-        - *authelia_host
   - path_regex: hosts/hydra/containers/niks3/secrets/.*$
     key_groups:
     - pgp:
@@ -31,9 +22,6 @@ creation_rules:
         - *hydra_root
         - *hydra_host
         - *niks3_host
-  # TODO: add the tranquil-pds container's age key (generated on first boot at
-  # /var/lib/nixos-containers/tranquil-pds/var/lib/sops-nix/key.txt), then run
-  # `sops updatekeys hosts/hydra/containers/tranquil-pds/secrets/tranquil-pds.env`
   - path_regex: hosts/hydra/containers/tranquil-pds/secrets/.*$
     key_groups:
     - pgp:

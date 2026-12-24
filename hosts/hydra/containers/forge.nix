@@ -1,18 +1,9 @@
 { pkgs, ... }:
 {
-  containers.forge = {
-    autoStart = true;
-    hostBridge = "virtbr0";
-    privateNetwork = true;
-    extraFlags = [ "-U" ];
-    enableTun = true;
-
+  shammtainers.forge = {
     config =
       { config, ... }:
       {
-        nixpkgs.pkgs = pkgs;
-        imports = [ (import ./common.nix "forge") ];
-
         networking.firewall.allowedUDPPorts = [ 443 ];
         networking.firewall.allowedTCPPorts = [
           2222
@@ -106,8 +97,8 @@
             newpg = config.containers.temp-pg.config.services.postgresql;
           in
           [
-            (pkgs.writeScriptBin "upgrade-pg-cluster" ''
-              set -x
+            (pkgs.writeShellScriptBin "upgrade-pg-cluster" ''
+              set -euxo pipefail
               export OLDDATA="${config.services.postgresql.dataDir}"
               export NEWDATA="${newpg.dataDir}"
               export OLDBIN="${config.services.postgresql.package}/bin"

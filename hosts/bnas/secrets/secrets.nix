@@ -14,11 +14,9 @@ let
 in
 
 {
-  "wg-quick.age".publicKeys = default;
   "CF_API_KEY.age".publicKeys = default;
   "wg-netns.age".publicKeys = default;
   "traefik-forward-auth.age".publicKeys = default;
-  "autobrr-session.age".publicKeys = default ++ [ seed_system ];
   "local-wg-key.age".publicKeys = default;
   "airportsilom_credentials.age".publicKeys = default;
   "sabnzbd.ini.age".publicKeys = default ++ [ seed_system ];

@@ -3,11 +3,10 @@
 
   inputs = {
 
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable-small";
 
     flake-parts.url = "github:hercules-ci/flake-parts";
     import-tree.url = "github:vic/import-tree";
-    flake-file.url = "github:vic/flake-file";
 
     nix-github-actions = {
       url = "github:nix-community/nix-github-actions";
@@ -21,11 +20,6 @@
 
     agenix = {
       url = "github:ryantm/agenix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    myemacs = {
-      url = "github:georgyo/emacs-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

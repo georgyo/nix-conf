@@ -60,8 +60,8 @@
       newpg = config.containers.temp-pg.config.services.postgresql;
     in
     [
-      (pkgs.writeScriptBin "upgrade-pg-cluster" ''
-        set -x
+      (pkgs.writeShellScriptBin "upgrade-pg-cluster" ''
+        set -euxo pipefail
         export OLDDATA="${config.services.postgresql.dataDir}"
         export NEWDATA="${newpg.dataDir}"
         export OLDBIN="${config.services.postgresql.package}/bin"

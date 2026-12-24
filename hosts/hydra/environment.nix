@@ -20,7 +20,6 @@ in
     curl
     htop
     dool
-    docker-compose
     whois
     my-python3
     wireguard-tools
@@ -54,27 +53,10 @@ in
     LESS = "FRX";
   };
 
-  programs.nh.enable = true;
-
   programs.neovim = {
     enable = true;
     defaultEditor = true;
     viAlias = true;
   };
 
-  # Some programs need SUID wrappers, can be configured further or are
-  # started in user sessions.
-  programs.bash.completion.enable = true;
-  programs.mtr.enable = true;
-  programs.mosh.enable = true;
-  programs.tmux.enable = true;
-  programs.zsh = rec {
-    enable = true;
-    enableBashCompletion = true;
-    shellInit = ''
-      source ${pkgs.grml-zsh-config}/etc/zsh/zshrc
-    '';
-    loginShellInit = shellInit;
-    interactiveShellInit = shellInit;
-  };
 }
