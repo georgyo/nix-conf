@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  options,
   pkgs,
   ...
 }:
@@ -59,6 +60,14 @@ in
     enableACME = true;
     quic = true;
   };
+
+  # The nixpkgs lemmy module's "/" location picks its backend with `set` inside
+  # `if`, and sets its own proxy headers instead of the recommended ones. gixy
+  # rejects both. Defining skips replaces the defaults, so include them.
+  services.nginx.checkConfig.skips = options.services.nginx.checkConfig.skips.default ++ [
+    "if_is_evil"
+    "proxy_set_header_redefinition"
+  ];
 
   systemd.services.lemmy.environment = {
     RUST_LOG = "error";
