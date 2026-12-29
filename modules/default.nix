@@ -22,6 +22,7 @@
             "nix-command"
             "flakes"
             "cgroups"
+            "ca-derivations"
           ];
           nix.settings.use-cgroups = true;
 

@@ -18,6 +18,9 @@ jobs:
       - uses: actions/checkout@v7
 
       - uses: NixOS/nix-installer-action@main
+        with:
+          extra-conf: |
+            extra-experimental-features = ca-derivations
 
       - id: set-matrix
         name: Generate Nix matrix
@@ -42,6 +45,7 @@ jobs:
         with:
           extra-conf: |
             always-allow-substitutes = true
+            extra-experimental-features = ca-derivations
 
       - uses: Mic92/niks3-action@v1
         with:
