@@ -72,11 +72,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798636865,
-        "narHash": "sha256-nP2E1C2zk7+OQPFo1DKeSH5d6kzF4lyG5YbaWg7wz0Y=",
+        "lastModified": 1798637927,
+        "narHash": "sha256-2wYiQPSdP18ib2NZyrUAh8288nc/zzh+01eorxQotGc=",
         "owner": "georgyo",
         "repo": "blog.shamm.as",
-        "rev": "508c96380aaed6eb7290036402e12c2f8d51444a",
+        "rev": "e5c6d817bf0e472367f314e0a76945d5b87d1f5b",
         "type": "github"
       },
       "original": {
